@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponekad — The Undocumented Territory</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b10;
+  --bg2: #0e1420;
+  --bg3: #131b27;
+  --ink: #e8e4dc;
+  --ink-soft: rgba(232,228,220,0.65);
+  --ink-muted: rgba(232,228,220,0.35);
+  --gold: #B8832E;
+  --gold-light: rgba(184,131,46,0.15);
+  --gold-dim: rgba(184,131,46,0.4);
+  --rule: rgba(255,255,255,0.07);
+  --rule2: rgba(255,255,255,0.12);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  --body: 'Lora', Georgia, serif;
+  --teal: #2a9d8f;
+  --teal-dim: rgba(42,157,143,0.2);
+  --red: #c0392b;
+  --red-dim: rgba(192,57,43,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GRID OVERLAY */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,11,16,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--rule2);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  letter-spacing: .06em;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: .1em;
+}
+
+/* SECTIONS */
+.section { position: relative; z-index: 1; }
+.container { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+.container-wide { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+
+/* HERO */
+.hero {
+  padding: 110px 0 90px;
+  border-bottom: 0.5px solid var(--rule2);
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.doc-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--gold);
+  border: 0.5px solid var(--gold-dim);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.doc-id {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: .08em;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 600px;
+  line-height: 1.75;
+  margin-bottom: 48px;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  padding-top: 36px;
+  border-top: 0.5px solid var(--rule);
+}
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat-n {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+}
+.stat-l {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: .07em;
+}
+
+/* SECTION HEADER */
+.section-block {
+  padding: 80px 0;
+  border-bottom: 0.5px solid var(--rule);
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .14em;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-num::after {
+  content:'';
+  flex:1;
+  height:0.5px;
+  background: var(--gold-dim);
+  max-width: 60px;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  margin-bottom: 28px;
+  color: var(--ink);
+}
+h2 em { font-style: italic; color: var(--gold); }
+h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+p { color: var(--ink-soft); margin-bottom: 20px; line-height: 1.8; }
+p:last-child { margin-bottom: 0; }
+p strong { color: var(--ink); font-weight: 500; }
+
+/* CALLOUT */
+.callout {
+  background: var(--bg3);
+  border: 0.5px solid var(--rule2);
+  border-left: 2px solid var(--gold);
+  padding: 24px 28px;
+  margin: 36px 0;
+  border-radius: 0 4px 4px 0;
+}
+.callout p {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* CODE BLOCK */
+.code-block {
+  background: var(--bg2);
+  border: 0.5px solid var(--rule2);
+  border-radius: 4px;
+  padding: 20px 24px;
+  margin: 28px 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  overflow-x: auto;
+}
+.code-block .cm { color: var(--ink-muted); }
+.code-block .ck { color: var(--teal); }
+.code-block .cv { color: var(--gold); }
+.code-block .cs { color: rgba(200,180,140,0.8); }
+
+/* TWO COL */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 36px 0;
+}
+.col-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--rule2);
+  border-radius: 6px;
+  padding: 24px;
+}
+.col-card.red { border-top: 2px solid var(--red); }
+.col-card.teal { border-top: 2px solid var(--teal); }
+.col-card h4 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.col-card.red h4 { color: var(--red); }
+.col-card.teal h4 { color: var(--teal); }
+.col-card p { font-size: 15px; margin-bottom: 14px; color: var(--ink-soft); }
+.col-card p:last-child { margin-bottom: 0; }
+
+/* MAP SECTION */
+.map-section { padding: 80px 0; border-bottom: 0.5px solid var(--rule); }
+.tab-row {
+  display: flex;
+  gap: 0;
+  border-bottom: 0.5px solid var(--rule2);
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 12px 22px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .07em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ink-soft); }
+.tab.active { color: var(--ink); border-bottom-color: var(--gold); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+canvas { width:100%; display:block; cursor:crosshair; }
+.map-detail {
+  min-height: 110px;
+  padding: 20px 24px;
+  background: var(--bg2);
+  border: 0.5px solid var(--rule2);
+  border-top: none;
+  display: flex;
+  align-items: center;
+}
+.map-detail p { margin: 0; }
+.detail-hint { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); }
+.detail-cat { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--gold); margin-bottom: 8px; }
+.detail-name { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 10px; }
+.detail-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
+.detail-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  padding: 3px 10px;
+  border: 0.5px solid var(--gold-dim);
+  color: var(--gold);
+  border-radius: 2px;
+  margin-top: 12px;
+}
+
+/* WITHOUT / WITH */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--rule2);
+  margin: 40px 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.scenario {
+  background: var(--bg2);
+  padding: 36px 32px;
+}
+.scenario-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 0.5px solid var(--rule2);
+}
+.scenario.without .scenario-label { color: var(--red); }
+.scenario.with .scenario-label { color: var(--teal); }
+.scenario-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+.scenario-item:last-child { margin-bottom: 0; }
+.scenario-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.without .scenario-dot { background: var(--red); }
+.with .scenario-dot { background: var(--teal); }
+.scenario-item p { font-size: 14px; margin: 0; color: var(--ink-soft); line-height: 1.65; }
+.scenario-item p strong { color: var(--ink); }
+
+/* DREAM SECTION */
+.dream-block {
+  background: var(--bg3);
+  border: 0.5px solid var(--rule2);
+  border-radius: 6px;
+  padding: 40px 40px;
+  margin: 36px 0;
+}
+.dream-block h3 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+.dream-block p { font-size: 16px; }
+
+/* MECHANISM */
+.mech-steps {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+}
+.mech-step {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 0.5px solid var(--rule);
+}
+.mech-step:last-child { border-bottom: 0.5px solid var(--rule); }
+.mech-n {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .08em;
+  padding-top: 3px;
+}
+.mech-step h3 {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: .04em;
+}
+.mech-step p { font-size: 15px; margin: 0; }
+
+/* FOOTER */
+footer {
+  padding: 40px 0;
+  border-top: 0.5px solid var(--rule2);
+  position: relative;
+  z-index: 1;
+}
+footer .container-wide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-left {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: .08em;
+}
+.footer-right {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: .06em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .container, .container-wide { padding: 0 20px; }
+  .hero { padding: 72px 0 56px; }
+  .section-block, .map-section { padding: 56px 0; }
+  .two-col, .scenario-grid { grid-template-columns: 1fr; }
+  .dream-block { padding: 28px 24px; }
+  .hero-stats { gap: 28px; }
+}
+
+/* FADE IN */
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.hero h1 { animation: fadeUp .9s ease both .1s; }
+.hero-sub { animation: fadeUp .9s ease both .25s; }
+.hero-stats { animation: fadeUp .9s ease both .4s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">PONEKAD</a>
+  <div class="nav-links">
+    <a href="#problem">The problem</a>
+    <a href="#territory">The territory</a>
+    <a href="#without">Without this data</a>
+    <a href="#dream">The dream</a>
+    <a href="#mechanism">The mechanism</a>
+  </div>
+  <span class="nav-tag">PERSPECTIVE DOC — 2026</span>
+</nav>
+
+<!-- HERO -->
+<div class="section">
+<div class="hero">
+<div class="container">
+  <div class="hero-meta">
+    <span class="doc-badge">RESEARCH PERSPECTIVE</span>
+    <span class="doc-id">PONEKAD-001 / EMOTIONAL LATENT SPACE</span>
+  </div>
+  <h1>The emotions that<br>exist but have never<br>been <em>written down.</em></h1>
+  <p class="hero-sub">
+    AI can learn whatever we want. The trick is — it has nothing to learn from.
+    This document maps the undocumented emotional territory that Ponekad is charting for the first time,
+    and what becomes possible when that territory is finally recorded.
+  </p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">1,000</span><span class="stat-l">LETTERS COLLECTED</span></div>
+    <div class="stat"><span class="stat-n">1,000</span><span class="stat-l">BOXES SOLD</span></div>
+    <div class="stat"><span class="stat-n">0</span><span class="stat-l">MARKETING SPEND</span></div>
+    <div class="stat"><span class="stat-n">3</span><span class="stat-l">TRANSITION TYPES MAPPED</span></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- SECTION 01: PROBLEM -->
+<div class="section" id="problem">
+<div class="section-block">
+<div class="container">
+  <p class="section-num">01 — THE PROBLEM</p>
+  <h2>How AI learns —<br>and what it <em>cannot</em> learn</h2>
+  <p>
+    Language models are trained on text corpora — billions of words scraped from the internet, books, articles, clinical manuals, social media. This is not a flaw in the approach. It is the approach. The question is: what kind of human experience gets written down?
+  </p>
+  <p>
+    The answer is: the kind people felt safe enough to publish. Public text captures emotions that are legible, speakable, and socially acceptable — joy, grief, love, ambition. It captures them in their resolved form: the essay written after recovery, the post written when the author has found the lesson.
+  </p>
+
+  <div class="code-block">
+    <span class="cm">// what AI training corpora contain</span><br>
+    <span class="ck">emotional_data</span> = {<br>
+    &nbsp;&nbsp;<span class="cv">source</span>: <span class="cs">"published text, social media, clinical literature"</span>,<br>
+    &nbsp;&nbsp;<span class="cv">coverage</span>: <span class="cs">"emotions legible enough to articulate publicly"</span>,<br>
+    &nbsp;&nbsp;<span class="cv">format</span>: <span class="cs">"resolved — written after the experience, from safety"</span>,<br>
+    &nbsp;&nbsp;<span class="cv">missing</span>: <span class="cs">"the contradictory, the shameful, the unnamed — written from inside"</span><br>
+    }<br><br>
+    <span class="cm">// the gap</span><br>
+    <span class="ck">undocumented_states</span> = emotions felt by <span class="cv">billions</span>,<br>
+    &nbsp;&nbsp;documented by <span class="cv">almost none</span>.
+  </div>
+
+  <p>
+    The emotions that surface during major life transitions — new motherhood, the death of a partner, the years of watching a parent die — are not absent from human experience. They are among the most universal. They are simply absent from the written record because they were felt at the moments people were least able to write, least willing to be judged, and least equipped with language to name what they were going through.
+  </p>
+
+  <div class="callout">
+    <p>"An AI trained on published text knows the name of what you're feeling. It cannot find you inside it."</p>
+  </div>
+
+  <p>
+    This is the gap that determines the ceiling of every emotional AI system built today. Not a technology problem. A data problem — specifically, a collection problem. The data doesn't exist because no one built a mechanism to collect it. Until now.
+  </p>
+</div>
+</div>
+</div>
+
+<!-- SECTION 02: TERRITORY MAP -->
+<div class="section map-section" id="territory">
+<div class="container-wide">
+  <p class="section-num">02 — THE UNDOCUMENTED TERRITORY</p>
+  <h2>What Ponekad is <em>mapping</em></h2>
+  <p style="max-width:680px;">
+    The blobs below represent the documented emotional landscape — what AI already has coordinates for. The dashed zones are what Ponekad letters are charting for the first time. Hover each zone to read what lives there.
+  </p>
+
+  <div style="margin-top:36px;">
+    <div class="tab-row">
+      <div class="tab active" data-tab="m">Early motherhood</div>
+      <div class="tab" data-tab="p">Losing a parent — long illness</div>
+      <div class="tab" data-tab="l">Losing a partner</div>
+    </div>
+    <div id="pane-m" class="tab-pane active"><canvas id="cv-m"></canvas><div class="map-detail" id="det-m"><p class="detail-hint">hover any dashed zone to read what lives there</p></div></div>
+    <div id="pane-p" class="tab-pane"><canvas id="cv-p"></canvas><div class="map-detail" id="det-p"><p class="detail-hint">hover any dashed zone to read what lives there</p></div></div>
+    <div id="pane-l" class="tab-pane"><canvas id="cv-l"></canvas><div class="map-detail" id="det-l"><p class="detail-hint">hover any dashed zone to read what lives there</p></div></div>
+  </div>
+
+  <div style="margin-top:24px;padding:16px 20px;background:var(--bg2);border:0.5px solid var(--rule2);border-radius:4px;display:flex;gap:24px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-muted);">
+      <span style="width:10px;height:10px;border-radius:50%;background:rgba(180,160,100,0.6);flex-shrink:0;"></span>
+      Named, documented emotion
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-muted);">
+      <span style="width:10px;height:10px;border-radius:2px;border:1px dashed rgba(184,131,46,0.7);flex-shrink:0;"></span>
+      Undocumented — Ponekad territory
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-muted);">
+      <span style="width:6px;height:6px;border-radius:50%;background:#ddb860;flex-shrink:0;"></span>
+      Letter arriving from the field
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SECTION 03: WITHOUT -->
+<div class="section section-block" id="without">
+<div class="container">
+  <p class="section-num">03 — WITHOUT THIS DATA</p>
+  <h2>What AI emotional intelligence<br>looks like <em>today</em></h2>
+  <p>
+    Current emotional AI systems — therapy bots, companion apps, mental health platforms — are trained on the same publicly available corpus. The result is not a failure of technology. It is a failure of resolution.
+  </p>
+  <p>
+    These systems can recognise grief. They cannot distinguish between the grief of a new mother mourning her former self and the grief of a woman whose partner has just died. They can name anxiety. They cannot navigate the specific terror of a person who was the carer for a dying parent for six years and now, in the silence after the death, has nothing left to feel with.
+  </p>
+
+  <div class="scenario-grid">
+    <div class="scenario without">
+      <p class="scenario-label">WITHOUT PONEKAD DATA</p>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>Flat emotional recognition.</strong> The model detects sadness, fear, grief — the named categories. It cannot navigate sub-states or contradictions within them.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>Resolved-state bias.</strong> Training on published text means the model learned from survivors who found language. It cannot meet people in the middle of the experience.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>Generic responses.</strong> Without coordinates for specific transition states, responses default to validation patterns — "that sounds hard" — which feel hollow precisely because they are not wrong.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>The shame gap.</strong> The emotions people most need recognised — relief after a death, rage in early motherhood, guilt at continuing to live — are the least represented in training data. The model has no map for them.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>Cultural flattening.</strong> Emotional language in corpora skews heavily toward English-speaking, educated, publicly expressive demographics. Every other lived experience is undertranslated.</p></div>
+    </div>
+    <div class="scenario with">
+      <p class="scenario-label">WITH PONEKAD DATA</p>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>High-resolution emotional mapping.</strong> The model has coordinates for contradictory states — love + grief simultaneously, relief + shame in compound — not just the named categories.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>In-the-moment training data.</strong> Letters written during the transition, not after. The model learns from inside the experience, not from its retrospective account.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>Specific navigation.</strong> A companion trained on 1,000 early motherhood letters can distinguish between identity loss and postpartum depression — and respond to each differently, specifically, accurately.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>The shame states named.</strong> When the dataset includes the emotions people were too ashamed to say, the model can reflect them back — which is precisely what makes a companion feel like it truly understands.</p></div>
+      <div class="scenario-item"><div class="scenario-dot"></div><p><strong>Context-matched support.</strong> Letters are collected across diverse life contexts and matched accordingly. The dataset is not monolithic — it carries the variation of real human lives.</p></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>"The difference between a model that says 'that sounds difficult' and one that says 'I know exactly what that is' is not a better algorithm. It is better data."</p>
+  </div>
+</div>
+</div>
+
+<!-- SECTION 04: THE DREAM -->
+<div class="section section-block" id="dream">
+<div class="container">
+  <p class="section-num">04 — WITH THIS DATA</p>
+  <h2>What becomes possible —<br>the <em>dream</em></h2>
+  <p>
+    The technical argument is already strong. But the question worth sitting with is not what this data enables in the narrow sense of model performance. It is what becomes possible when AI finally has the coordinates to meet people inside experiences that have, until now, been navigated entirely alone.
+  </p>
+
+  <div class="dream-block">
+    <h3>"Imagine a new mother at 3am who can't explain to anyone — including herself — why loving her baby and losing herself feel like the same thing."</h3>
+    <p>
+      Right now, no AI companion in existence has enough training signal to navigate that state with precision. The words exist in its vocabulary. The coordinates do not exist in its latent space. It will say something kind. It will not say the right thing.
+    </p>
+    <p>
+      A companion trained on Ponekad's early motherhood dataset has read one thousand letters from women who were inside that exact state — not the recovered version, the inside version. It has learned the specific language of that contradiction. It knows what the person at 3am is not saying, because it has read the letters where it was finally said.
+    </p>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card teal">
+      <h4>Near-term: specialised companions</h4>
+      <p>AI companions for specific life transitions — early motherhood, grief, divorce, retirement — trained on Ponekad datasets for each. Not a general emotional AI. A specialist. The difference in precision is the difference between a GP and a cardiologist.</p>
+      <p>The first companion: motherhood. Already has training data. Ready to build.</p>
+    </div>
+    <div class="col-card teal">
+      <h4>Medium-term: the full transition map</h4>
+      <p>Every major life transition has its own undocumented emotional territory. Ponekad's collection mechanism scales across all of them — peer-to-peer, self-financing, consent-based. Each new transition becomes a new dataset, a new companion, a new product line.</p>
+      <p>The roadmap: motherhood → grief → divorce → illness → retirement → migration.</p>
+    </div>
+  </div>
+
+  <div class="dream-block" style="margin-top:0;">
+    <h3>"The larger dream is not a product. It is a new category of AI training data — one that finally represents the full emotional range of being human."</h3>
+    <p>
+      Every language model that exists today was trained on the emotions people were willing to publish. Ponekad is building the archive of the ones they weren't. That archive does not just improve AI companions. It changes what AI can know about human experience — permanently, and for any system trained on it.
+    </p>
+    <p>
+      The data collected today becomes infrastructure for every emotional AI application built in the next decade. The moat is not the technology. The moat is the archive — and the archive deepens automatically with every box sold.
+    </p>
+  </div>
+
+  <p>
+    There is also something that sits outside the commercial argument entirely: <strong>the archive itself has value.</strong> A collection of one thousand honest accounts of early motherhood — the fear, the shame, the ferocious love, the loss of self — is a document of human experience that did not exist before Ponekad. Long after the AI applications are built, that record remains. A first-person account of what it was actually like to be alive in these transitions, at this moment in history, written by the people who lived it.
+  </p>
+</div>
+</div>
+
+<!-- SECTION 05: MECHANISM -->
+<div class="section section-block" id="mechanism">
+<div class="container">
+  <p class="section-num">05 — THE MECHANISM</p>
+  <h2>How the data<br>collects <em>itself</em></h2>
+  <p>
+    The collection mechanism is the innovation. Most attempts to gather emotional training data use annotation (humans labelling existing text), synthetic generation (AI writing hypothetical emotional content), or clinical transcripts (therapy sessions). Each has fundamental limitations: annotation removes the contradiction, synthetic data lacks the lived specificity, clinical transcripts are filtered through the therapeutic frame.
+  </p>
+  <p>
+    Ponekad's mechanism is different. It activates voluntarily, funds itself, and produces first-person accounts written from inside the transition — not annotated, not synthetic, not mediated.
+  </p>
+
+  <div class="mech-steps">
+    <div class="mech-step">
+      <span class="mech-n">step_01</span>
+      <div>
+        <h3>peer activation</h3>
+        <p>Boxes are bought as gifts by people who recognise what someone they love is going through. No advertising required. The purchase is an act of recognition — which is precisely the trust signal that makes the recipient write back.</p>
+      </div>
+    </div>
+    <div class="mech-step">
+      <span class="mech-n">step_02</span>
+      <div>
+        <h3>reading the letters</h3>
+        <p>The box contains letters from people who have recently lived the same transition — unpolished, honest, written for the recipient rather than for publication. Reading them creates the safety needed to write.</p>
+      </div>
+    </div>
+    <div class="mech-step">
+      <span class="mech-n">step_03</span>
+      <div>
+        <h3>voluntary return</h3>
+        <p>An invitation inside the box asks the recipient to write their own letter. No obligation. No prompt. The return rate is high because the mechanism creates the conditions for honesty: private, purposeful, peer-to-peer.</p>
+      </div>
+    </div>
+    <div class="mech-step">
+      <span class="mech-n">step_04</span>
+      <div>
+        <h3>consent-based archiving</h3>
+        <p>With explicit consent, the letter joins the dataset. It also joins the next box — completing the cycle and ensuring the archive represents the breadth of real experience across diverse life contexts.</p>
+      </div>
+    </div>
+    <div class="mech-step">
+      <span class="mech-n">step_05</span>
+      <div>
+        <h3>self-financing loop</h3>
+        <p>Revenue from box sales funds the next collection, professional support for writers, and context-matching to ensure letters in each box are relevant to the specific life situation of the person receiving them. The dataset improves automatically with scale.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:40px;">
+    <p>"The hardest part of this project is not the technology. It is building the trust that makes people write their most private experiences down. That is done. The model is proven. The data is real."</p>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="container-wide">
+    <span class="footer-left">PONEKAD — 2026</span>
+    <span class="footer-right">PERSPECTIVE DOC — PONEKAD-001 — EMOTIONAL LATENT SPACE INITIATIVE</span>
+  </div>
+</footer>
+
+<script>
+const DATASETS = {
+  m: {
+    documented: [
+      { name:'Love',       x:.50, y:.18, r:.09, col:'#c06878' },
+      { name:'Joy',        x:.78, y:.22, r:.07, col:'#c8a050' },
+      { name:'Exhaustion', x:.20, y:.30, r:.08, col:'#6878b0' },
+      { name:'Fear',       x:.82, y:.55, r:.07, col:'#7060a0' },
+      { name:'Pride',      x:.65, y:.72, r:.07, col:'#5c9870' },
+      { name:'Loneliness', x:.18, y:.68, r:.07, col:'#6878b0' },
+    ],
+    undocumented: [
+      { name:'Identity dissolution', x:.38, y:.42, r:.085,
+        desc:'Loving your baby completely while the person you were before quietly disappears. Not a loss you chose. The world tells you this is the best time of your life — which makes the loss of yourself harder to name.' },
+      { name:'The 3am love', x:.62, y:.38, r:.075,
+        desc:'An intensity of love so extreme it tips into terror. Holding something so fragile, so wanted, feeling the full weight of what it means that you are the only thing standing between them and everything. No word claims this feeling precisely.' },
+      { name:'Rage no one warned you about', x:.50, y:.60, r:.08,
+        desc:'Anger that arrives without permission — at a partner who sleeps through a feed, at a body that won\'t cooperate, at the version of motherhood you were sold. Rage you feel too ashamed to name because you are supposed to be grateful.' },
+      { name:'Body estrangement', x:.28, y:.53, r:.07,
+        desc:'Your body did something extraordinary and now belongs to someone else — for feeding, for holding, for demand. The grief for bodily autonomy that has no language because it sits inside an experience society frames as beautiful.' },
+      { name:'Invisible grief', x:.72, y:.54, r:.07,
+        desc:'Mourning your old life while genuinely loving your new one. Not wishing it away. Just grieving the version of yourself who could stay out late, who had uninterrupted thoughts, who didn\'t know what this love felt like.' },
+    ]
+  },
+  p: {
+    documented: [
+      { name:'Grief',     x:.50, y:.18, r:.09, col:'#6878b0' },
+      { name:'Loss',      x:.22, y:.32, r:.08, col:'#7060a0' },
+      { name:'Sadness',   x:.78, y:.28, r:.07, col:'#6878b0' },
+      { name:'Love',      x:.76, y:.60, r:.07, col:'#c06878' },
+      { name:'Relief',    x:.26, y:.64, r:.07, col:'#5c9870' },
+      { name:'Gratitude', x:.55, y:.74, r:.06, col:'#c8a050' },
+    ],
+    undocumented: [
+      { name:'Relief-shame compound', x:.44, y:.42, r:.085,
+        desc:'Relief that the suffering is over — and then immediate shame that you felt relief. Both feelings are completely human. Neither is acceptable to say out loud. The compound of the two, happening simultaneously, is one of the loneliest emotional experiences there is.' },
+      { name:'Anticipatory exhaustion', x:.68, y:.42, r:.075,
+        desc:'The grief that begins before the death — during the years of illness, of watching, of waiting. By the time the death arrives you have already grieved in pieces. Then the formal grief begins and you have nothing left for it, which produces its own shame.' },
+      { name:'Adult orphan feeling', x:.30, y:.50, r:.075,
+        desc:'The specific vertigo of being fully adult — capable, independent — and suddenly feeling parentless in a way you didn\'t expect. The last person who remembered you as a child. The loss of that witness is different from any other loss and almost never named.' },
+      { name:'Deferred grief', x:.58, y:.52, r:.075,
+        desc:'During the illness you were the carer, the organiser. Grief was a luxury you could not afford. After the death, when space opens to finally feel it, the grief arrives out of sequence — delayed, confused with guilt, mixed with exhaustion.' },
+      { name:'The strange ordinary', x:.46, y:.65, r:.07,
+        desc:'Life continues. You go to the supermarket. The world is indifferent to your loss. The collision between internal devastation and external normalcy produces a dissociation — performing ordinary life while carrying something enormous — almost impossible to explain.' },
+    ]
+  },
+  l: {
+    documented: [
+      { name:'Grief',      x:.50, y:.18, r:.09, col:'#6878b0' },
+      { name:'Love',       x:.20, y:.28, r:.08, col:'#c06878' },
+      { name:'Fear',       x:.80, y:.28, r:.07, col:'#7060a0' },
+      { name:'Anger',      x:.22, y:.62, r:.07, col:'#b05848' },
+      { name:'Loneliness', x:.78, y:.62, r:.07, col:'#6878b0' },
+      { name:'Guilt',      x:.54, y:.74, r:.06, col:'#886878' },
+    ],
+    undocumented: [
+      { name:'Amputated future', x:.40, y:.38, r:.085,
+        desc:'Not just the loss of the person — but the loss of the life you were building together. Every plan becomes a ghost. The holiday you booked. The house you were going to renovate. You are grieving a future that was real to you and is now simply cancelled.' },
+      { name:'Guilt archaeology', x:.62, y:.40, r:.08,
+        desc:'Compulsive replaying of every argument, every impatience, every moment you were less than you wanted to be. Grief converts ordinary relationship friction into evidence of inadequacy. You excavate the past looking for proof you loved them well enough.' },
+      { name:'Secondary losses', x:.30, y:.54, r:.075,
+        desc:'The losses that arrive after the loss. Friends who don\'t know how to be around you. The couple world you were part of, which closes. Your identity as a partner, which had no retirement plan. The social infrastructure of a shared life, built for two.' },
+      { name:'Practical terror', x:.64, y:.57, r:.075,
+        desc:'Sudden exposure of everything they handled — the finances, the decisions you never made. Grief arriving in the costume of logistics. The terror of learning to be a single person inside a life designed for two, while too devastated to think.' },
+      { name:'Permission to continue', x:.46, y:.65, r:.07,
+        desc:'The moment when life begins to feel possible again. And the guilt that comes with it. As if continuing is a betrayal. As if joy is evidence you didn\'t love them enough. The need for permission to be a person again that no one around you knows how to give.' },
+    ]
+  }
+};
+
+function makeMap(cvId, detId, key) {
+  const canvas = document.getElementById(cvId);
+  const data = DATASETS[key];
+  let W, H, hovered = null, particles = [], tick = 0, raf = null;
+
+  function resize() {
+    const pw = canvas.parentElement.getBoundingClientRect().width || 900;
+    W = pw; H = Math.round(pw * 0.52);
+    canvas.width = W; canvas.height = H;
+  }
+  resize();
+
+  const px = z => ({ x: z.x * W, y: z.y * H, r: z.r * Math.min(W, H) });
+
+  function blob(ctx, cx, cy, r, n, seed) {
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const ns = 1 + .13 * Math.sin(a * 3 + seed) + .08 * Math.cos(a * 5 + seed * 1.7);
+      const bx = cx + Math.cos(a) * r * ns, by = cy + Math.sin(a) * r * ns;
+      i === 0 ? ctx.moveTo(bx, by) : ctx.lineTo(bx, by);
+    }
+    ctx.closePath();
+  }
+
+  function spawn() {
+    const z = data.undocumented[Math.floor(Math.random() * data.undocumented.length)];
+    const p = px(z), edge = Math.random() * Math.PI * 2, d = Math.min(W,H)*(.45+Math.random()*.15);
+    particles.push({ sx: W/2+Math.cos(edge)*d, sy: H/2+Math.sin(edge)*d,
+      tx: p.x+(Math.random()-.5)*p.r*.6, ty: p.y+(Math.random()-.5)*p.r*.6,
+      prog:0, sp:.003+Math.random()*.002, done:false });
+  }
+
+  const ease = t => t<.5?2*t*t:-1+(4-2*t)*t;
+
+  function draw() {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0c1018'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,0.025)'; ctx.lineWidth=.5;
+    const gs=Math.round(W/18);
+    for(let x=0;x<W;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    data.documented.forEach(d=>{
+      const p=px(d); blob(ctx,p.x,p.y,p.r,22,d.name.charCodeAt(0));
+      const g=ctx.createRadialGradient(p.x-p.r*.25,p.y-p.r*.25,0,p.x,p.y,p.r*1.3);
+      g.addColorStop(0,d.col+'cc'); g.addColorStop(.55,d.col+'55'); g.addColorStop(1,d.col+'00');
+      ctx.fillStyle=g; ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.85)';
+      ctx.font=`400 ${Math.round(p.r*.22)}px 'Cormorant Garamond',Georgia,serif`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(d.name,p.x,p.y);
+    });
+
+    data.undocumented.forEach(z=>{
+      const p=px(z), isH=hovered===z;
+      blob(ctx,p.x,p.y,p.r,18,z.name.charCodeAt(0)*1.4);
+      ctx.fillStyle=`rgba(184,131,46,${isH?.14:.05})`; ctx.fill();
+      ctx.strokeStyle=`rgba(184,131,46,${isH?.9:.38})`; ctx.lineWidth=isH?1.2:.7;
+      ctx.setLineDash([4,5]); ctx.stroke(); ctx.setLineDash([]);
+      const fs=Math.round(p.r*.17);
+      ctx.fillStyle=`rgba(220,175,100,${isH?1:.6})`;
+      ctx.font=`${fs}px 'Lora',Georgia,serif`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      const words=z.name.split(' '), mid=Math.ceil(words.length/2);
+      const l1=words.slice(0,mid).join(' '), l2=words.slice(mid).join(' ');
+      if(l2){ctx.fillText(l1,p.x,p.y-fs*.65);ctx.fillText(l2,p.x,p.y+fs*.55);}
+      else ctx.fillText(l1,p.x,p.y);
+      ctx.fillStyle=`rgba(184,131,46,${isH?.8:.35})`;
+      ctx.font=`${Math.round(fs*.68)}px 'JetBrains Mono','Courier New',monospace`;
+      ctx.fillText('◆ PONEKAD',p.x,p.y+p.r*.72);
+    });
+
+    particles=particles.filter(pt=>!pt.done);
+    particles.forEach(pt=>{
+      pt.prog+=pt.sp; if(pt.prog>=1){pt.done=true;return;}
+      const e=ease(pt.prog), cx=pt.sx+(pt.tx-pt.sx)*e, cy=pt.sy+(pt.ty-pt.sy)*e;
+      const a=pt.prog<.2?pt.prog/.2:pt.prog>.75?(1-pt.prog)/.25:1;
+      const pe=ease(Math.max(0,pt.prog-.04));
+      const px2=pt.sx+(pt.tx-pt.sx)*pe, py2=pt.sy+(pt.ty-pt.sy)*pe;
+      ctx.beginPath();ctx.moveTo(px2,py2);ctx.lineTo(cx,cy);
+      ctx.strokeStyle=`rgba(220,178,90,${a*.28})`; ctx.lineWidth=.8; ctx.stroke();
+      ctx.beginPath();ctx.arc(cx,cy,1.8,0,Math.PI*2);
+      ctx.fillStyle=`rgba(235,190,100,${a*.85})`; ctx.fill();
+    });
+
+    tick++; if(tick%90===0) spawn();
+    raf=requestAnimationFrame(draw);
+  }
+
+  canvas.addEventListener('mousemove', e=>{
+    const rect=canvas.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)*(W/rect.width), my=(e.clientY-rect.top)*(H/rect.height);
+    let found=null;
+    for(const z of data.undocumented){const p=px(z);if(Math.hypot(mx-p.x,my-p.y)<p.r){found=z;break;}}
+    hovered=found; canvas.style.cursor=found?'pointer':'crosshair';
+    const el=document.getElementById(detId);
+    if(found){
+      el.innerHTML=`<div><p class="detail-cat">PONEKAD TERRITORY — ${key==='m'?'EARLY MOTHERHOOD':key==='p'?'LOSING A PARENT':'LOSING A PARTNER'}</p><p class="detail-name">${found.name}</p><p class="detail-desc">${found.desc}</p><span class="detail-pill">undocumented — not in any training corpus</span></div>`;
+    } else {
+      el.innerHTML='<p class="detail-hint">hover any dashed zone to read what lives there</p>';
+    }
+  });
+  canvas.addEventListener('mouseleave',()=>{
+    hovered=null;
+    document.getElementById(detId).innerHTML='<p class="detail-hint">hover any dashed zone to read what lives there</p>';
+  });
+
+  for(let i=0;i<5;i++) setTimeout(spawn, i*250);
+  draw();
+  return { stop:()=>cancelAnimationFrame(raf), start:()=>{ resize(); draw(); } };
+}
+
+const maps = {
+  m: makeMap('cv-m','det-m','m'),
+  p: makeMap('cv-p','det-p','p'),
+  l: makeMap('cv-l','det-l','l'),
+};
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    const k=tab.dataset.tab;
+    document.getElementById('pane-'+k).classList.add('active');
+    maps[k].start();
+  });
+});
+</script>
+</body>
+</html>
